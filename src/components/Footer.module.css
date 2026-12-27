@@ -1,0 +1,17 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 2rem var(--gutter);
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.footer ul {
+  display: flex;
+  gap: 1.5rem;
+}

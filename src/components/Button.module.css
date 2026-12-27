@@ -1,0 +1,23 @@
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 550;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: var(--accent-deep);
+  color: var(--paper);
+}
+
+.button:disabled {
+  background: var(--muted);
+  cursor: progress;
+}

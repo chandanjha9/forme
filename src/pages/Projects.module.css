@@ -1,0 +1,97 @@
+.page {
+  padding-block: clamp(2rem, 6vw, 5rem) var(--space-section);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-block: 1.75rem 2.25rem;
+}
+
+.filters button {
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--text-s);
+  text-decoration: 2px underline transparent;
+  text-underline-offset: 0.45em;
+  cursor: pointer;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.filters button:hover {
+  color: var(--ink);
+}
+
+.filters button[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.card:hover {
+  color: inherit;
+}
+
+.label {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 1rem;
+}
+
+.title {
+  font: 450 var(--heading-s) / 1.2 var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+.summary {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* With a mouse, the name slides up over the image. Touch screens can't hover, so there it stays below. */
+@media (hover: hover) and (min-width: 48rem) {
+  .grid {
+    row-gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .label {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1.25rem 1.5rem 1.35rem;
+    background: var(--accent-deep);
+    color: var(--paper);
+    transform: translateY(101%);
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .summary {
+    color: inherit;
+  }
+
+  .card:hover .label,
+  .card:focus-visible .label {
+    transform: none;
+  }
+}
